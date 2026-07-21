@@ -1,0 +1,139 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: var(--font-sans);
+  --font-heading: var(--font-heading);
+  --font-script: var(--font-script);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Brand-specific tokens */
+  --color-lavender: var(--lavender);
+  --color-lavender-foreground: var(--lavender-foreground);
+  --color-coral: var(--coral);
+  --color-plum: var(--plum);
+  --color-squiggle: var(--squiggle);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+:root {
+  color-scheme: light;
+  --radius: 1rem;
+
+  /* Warm blush background */
+  --background: #fbefe9;
+  --foreground: #423a3a;
+
+  --card: #ffffff;
+  --card-foreground: #423a3a;
+
+  --popover: #ffffff;
+  --popover-foreground: #423a3a;
+
+  /* Plum / mauve primary */
+  --primary: #a34d80;
+  --primary-foreground: #fdf5f8;
+
+  /* Blush secondary */
+  --secondary: #f7e2e6;
+  --secondary-foreground: #7a3a5f;
+
+  --muted: #f4e6e6;
+  --muted-foreground: #6f6867;
+
+  /* Teal accent */
+  --accent: #57b0a0;
+  --accent-foreground: #ffffff;
+
+  --destructive: #d64545;
+
+  --border: #ecd7dc;
+  --input: #ecd7dc;
+  --ring: #a34d80;
+
+  /* Brand-specific */
+  --lavender: #f2e4f3;
+  --lavender-foreground: #423a3a;
+  --coral: #ec9a80;
+  --plum: #8e3a6b;
+  --squiggle: #e9a6c6;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  ::selection {
+    background: var(--primary);
+    color: var(--primary-foreground);
+  }
+}
+
+@layer components {
+  .font-heading {
+    font-family: var(--font-heading), system-ui, sans-serif;
+  }
+  .font-script {
+    font-family: var(--font-script), cursive;
+  }
+
+  /* Soft, premium card shadow tuned to the blush palette */
+  .shadow-soft {
+    box-shadow:
+      0 1px 2px rgba(142, 58, 107, 0.04),
+      0 12px 32px -12px rgba(142, 58, 107, 0.18);
+  }
+  .shadow-soft-lg {
+    box-shadow:
+      0 2px 4px rgba(142, 58, 107, 0.05),
+      0 24px 60px -20px rgba(142, 58, 107, 0.28);
+  }
+}
+
+@layer utilities {
+  @keyframes float-slow {
+    0%,
+    100% {
+      transform: translateY(0) rotate(var(--tw-rotate, 0));
+    }
+    50% {
+      transform: translateY(-14px) rotate(var(--tw-rotate, 0));
+    }
+  }
+  .animate-float {
+    animation: float-slow 7s ease-in-out infinite;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .animate-float {
+      animation: none;
+    }
+  }
+}
